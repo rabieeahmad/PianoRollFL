@@ -27,6 +27,8 @@ juce_add_plugin(FLRoll
     COPY_PLUGIN_AFTER_BUILD FALSE
 )
 
+juce_generate_juce_header(FLRoll)
+
 target_sources(FLRoll PRIVATE
     Source/PluginProcessor.cpp
     Source/PluginEditor.cpp
