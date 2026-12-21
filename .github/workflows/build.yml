@@ -1,4 +1,21 @@
-- name: Build Release VST3 and Standalone
+name: Build PianoRoll FL VST3 and Standalone
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Configure CMake
+        run: cmake -B build -A x64
+
+      - name: Build Release VST3 and Standalone
         run: cmake --build build --config Release --target FLRoll_VST3 FLRoll_Standalone
 
       - name: Upload Artifacts
