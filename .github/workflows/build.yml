@@ -1,0 +1,25 @@
+name: Build PianoRoll FL VST3
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Configure CMake
+        run: cmake -B build -A x64
+
+      - name: Build Release VST3
+        run: cmake --build build --config Release --target FLRoll_VST3
+
+      - name: Upload VST3 Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: PianoRoll-FL-by-Rabiee-Ahmad-VST3
+          path: build/FLRoll_artefacts/Release/VST3/*.vst3
